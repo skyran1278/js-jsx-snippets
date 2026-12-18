@@ -9,6 +9,9 @@ jobs:
   publish:
     name: Publish Extension
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
 
@@ -21,10 +24,10 @@ jobs:
         run: npm ci
 
       - name: Package extension
-        run: npx @vscode/vsce package --no-dependencies
+        run: npx --yes @vscode/vsce@^4 package --no-dependencies
 
       - name: Publish to VS Marketplace
-        run: npx @vscode/vsce publish --no-dependencies -p ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce@^4 publish --no-dependencies --oidc
 
       - name: Publish to Open VSX
         run: npx ovsx publish *.vsix -p ${{ secrets.OVSX_PAT }}
